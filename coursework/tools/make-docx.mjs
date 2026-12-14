@@ -9,13 +9,15 @@ import {
   Footer,
   HeadingLevel,
   ImageRun,
+  LeaderType,
   PageNumber,
   PageBreak,
   Paragraph,
+  Tab,
   Table,
   TableCell,
-  TableOfContents,
   TableRow,
+  TabStopType,
   TextRun,
   WidthType,
   convertMillimetersToTwip,
@@ -80,6 +82,7 @@ function h2(t) {
 
 /** Заголовок раздела с нумерацией (1, 2, 3 / 1.1, 1.2…) */
 function h1n(num, t, pageBreak = true) {
+  tocEntries.push({ level: 1, text: `${num} ${t}`.trim() });
   return [
     new Paragraph({
       heading: HeadingLevel.HEADING_1,
@@ -93,6 +96,7 @@ function h1n(num, t, pageBreak = true) {
   ];
 }
 function h2n(num, t) {
+  tocEntries.push({ level: 2, text: `${num} ${t}`.trim() });
   return [
     new Paragraph({
       heading: HeadingLevel.HEADING_2,
@@ -247,6 +251,7 @@ function bullets(items) {
    ============================================================ */
 
 const children = [];
+const tocEntries = [];
 
 /* ---------- Титульный лист (отдельная первая страница, без номера) ---------- */
 
@@ -272,9 +277,9 @@ children.push(
     spacing: { after: 0, line: 240 },
     children: [new TextRun({ text: "СОДЕРЖАНИЕ", font: FONT, size: SZ.h1 })],
   }),
-  emptyLine(),
-  new TableOfContents("Содержание", { hyperlink: true, headingStyleRange: "1-2" })
+  emptyLine()
 );
+const tocAnchor = children.length;
 
 /* ---------- ВВЕДЕНИЕ ---------- */
 
@@ -1212,6 +1217,7 @@ schemaSql.split(/\r?\n/).forEach((line) => {
 /* ================= ПРИЛОЖЕНИЕ B ================= */
 
 function appendixTitle(letter, title) {
+  tocEntries.push({ level: 1, text: `ПРИЛОЖЕНИЕ ${letter}` });
   return [
     new Paragraph({
       heading: HeadingLevel.HEADING_1,
@@ -1345,6 +1351,39 @@ children.push(...appendixTitle("Е", "Листинги кода"));
 pendingListings.forEach((it) => {
   children.push(...renderListing(it.lines, it.captionText, it.label));
 });
+
+/* ============================================================
+   СОДЕРЖАНИЕ: статический список с номерами страниц
+   ============================================================ */
+
+writeFileSync(path.join(root, "toc-entries.json"), JSON.stringify(tocEntries.map((e) => e.text), null, 2));
+
+let tocPages = {};
+try {
+  tocPages = JSON.parse(readFileSync(path.join(root, "toc-pages.json"), "utf8"));
+} catch {
+  /* первый проход: номера ещё не посчитаны */
+}
+
+const TOC_WIDTH = 11906 - 1701 - 850; // ширина полосы набора в twips
+children.splice(
+  tocAnchor,
+  0,
+  ...tocEntries.map(
+    (e) =>
+      new Paragraph({
+        alignment: AlignmentType.JUSTIFY,
+        indent: e.level === 2 ? { left: convertMillimetersToTwip(12.5) } : undefined,
+        spacing: { line: 240, after: 0 },
+        tabStops: [{ type: TabStopType.RIGHT, position: TOC_WIDTH, leader: LeaderType.DOT }],
+        children: [
+          text(e.text),
+          new TextRun({ font: FONT, size: SZ.body, children: [new Tab()] }),
+          text(tocPages[e.text] != null ? String(tocPages[e.text]) : ""),
+        ],
+      })
+  )
+);
 
 /* ============================================================
    СБОРКА ДОКУМЕНТА
