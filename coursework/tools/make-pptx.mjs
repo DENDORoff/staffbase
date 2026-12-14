@@ -129,7 +129,7 @@ function bullet(slide, x, y, w, h, items, { size = 16, gap = 6 } = {}) {
     [
       { text: "Курсовая работа по ПМ 08 «Разработка программного обеспечения»", options: { fontSize: 14, color: "E9E4D8", breakLine: true } },
       { text: "Студент: Колот Денис Дмитриевич, группа ПО-314", options: { fontSize: 14, color: "E9E4D8", breakLine: true } },
-      { text: "Руководитель: Соколова Елена Валерьевна", options: { fontSize: 14, color: "E9E4D8", breakLine: true } },
+      { text: "Руководитель: Нуркенов Султан Болатович", options: { fontSize: 14, color: "E9E4D8", breakLine: true } },
       { text: "ВКЭиК · Павлодар · 2026", options: { fontSize: 14, color: "A9B7C0" } },
     ],
     { x: 1.0, y: 5.35, w: 11, h: 1.5, fontFace: FONT, lineSpacingMultiple: 1.25 }

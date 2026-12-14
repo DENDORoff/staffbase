@@ -260,11 +260,7 @@ children.push(
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 900, line: 240 }, children: [new TextRun({ text: "", font: FONT, size: SZ.body })] }),
   new Paragraph({ alignment: AlignmentType.LEFT, spacing: { after: 0, line: 240 }, indent: { left: convertMillimetersToTwip(95) }, children: [new TextRun({ text: "Выполнил: студент группы ПО-314", font: FONT, size: SZ.body })] }),
   new Paragraph({ alignment: AlignmentType.LEFT, spacing: { after: 120, line: 240 }, indent: { left: convertMillimetersToTwip(95) }, children: [new TextRun({ text: "Колот Денис Дмитриевич", font: FONT, size: SZ.body })] }),
-  new Paragraph({ alignment: AlignmentType.LEFT, spacing: { after: 0, line: 240 }, indent: { left: convertMillimetersToTwip(95) }, children: [new TextRun({ text: "Руководитель: Соколова Елена Валерьевна", font: FONT, size: SZ.body })] }),
-  new Paragraph({ alignment: AlignmentType.LEFT, spacing: { after: 120, line: 240 }, indent: { left: convertMillimetersToTwip(95) }, children: [new TextRun({ text: "Нормоконтролер: ________________", font: FONT, size: SZ.body })] }),
-  new Paragraph({ spacing: { line: 240 }, children: [new TextRun({ text: "", font: FONT, size: SZ.body })] }),
-  new Paragraph({ spacing: { line: 240 }, children: [new TextRun({ text: "", font: FONT, size: SZ.body })] }),
-  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 600, line: 240 }, children: [new TextRun({ text: "Павлодар, 2026", font: FONT, size: SZ.body })] }),
+  new Paragraph({ alignment: AlignmentType.LEFT, spacing: { after: 0, line: 240 }, indent: { left: convertMillimetersToTwip(95) }, children: [new TextRun({ text: "Руководитель: Нуркенов Султан Болатович", font: FONT, size: SZ.body })] }),
 );
 
 /* ---------- Содержание ---------- */
@@ -499,13 +495,13 @@ children.push(
   ...table(
     ["№", "Этап", "Содержание работ", "Результат"],
     [
-      ["1", "Анализ предметной области", "Изучение процессов кадрового учёта, ролей и объектов; формулирование требований", "Требования и правила обработки данных, таблица аналогов"],
-      ["2", "Проектирование", "Выбор стека, схема базы данных, структура приложения, правила интерфейса", "Схемы ER-модели, архитектуры и алгоритма; таблицы сравнения и описания полей"],
+      ["1", "Анализ предметной области", "Изучение процессов кадрового учёта, ролей и объектов; формулирование требований", "Требования, таблица аналогов"],
+      ["2", "Проектирование", "Выбор стека, схема базы данных, структура приложения, правила интерфейса", "Схемы и таблицы раздела 2"],
       ["3", "Создание базы данных", "SQL-скрипт, ограничения целостности, сценарий учебных данных", "7 таблиц, 40 сотрудников, скрипт в приложении А"],
-      ["4", "Реализация функций", "Каркас приложения, справочники, заявки, поиск и фильтры, CSV, роли", "Работающее приложение, листинги кода в приложении Е"],
+      ["4", "Реализация функций", "Каркас приложения, справочники, заявки, поиск и фильтры, CSV, роли", "Приложение, листинги в приложении Е"],
       ["5", "Оформление интерфейса", "Палитра, состояния экранов, адаптивность, доступность, юридические страницы", "Экраны системы, cookie-баннер"],
       ["6", "Проверка", "Функциональные тесты, адаптивность, производительность, юридический чек-лист", "Таблицы результатов проверки"],
-      ["7", "Публикация и документация", "Репозиторий, README, деплой на Vercel, пояснительная записка", "staffbase.de-world.net, настоящий документ"],
+      ["7", "Публикация и документация", "Репозиторий, README, деплой на Vercel, пояснительная записка", "Сайт staffbase.de-world.net"],
     ],
     [6, 24, 42, 28],
     false
@@ -1131,6 +1127,9 @@ children.push(
 children.push(
   pText(
     "Замеченные и устранённые дефекты: в выгруженном CSV даты печатались с локальной таймзоной – исправлено приведением к ГГГГ-ММ-ДД (тест 9); контраст баннера в тёмной теме не соответствовал норме – баннер переведён на фирменную заливку; подпись фильтра «Оклад не выше» наезжала на ползунок – вёрстка исправлена. После каждого исправления тест выполнялся повторно."
+  ),
+  pText(
+    "Ограничения учебной версии: электронные уведомления по заявкам не отправляются (в профиле хранится только флаг согласия); статус сотрудника после окончания отпуска не возвращается автоматически; импорт CSV обновляет записи по табельному номеру, а не по почте; офлайн-режим отсутствует. Эти задачи вместе с интеграцией с 1С намечены в заключении."
   )
 );
 
@@ -1398,7 +1397,14 @@ const doc = new Document({
         },
       },
       footers: {
-        first: new Footer({ children: [] }),
+        first: new Footer({
+          children: [
+            new Paragraph({
+              alignment: AlignmentType.CENTER,
+              children: [text("Павлодар, 2026")],
+            }),
+          ],
+        }),
         default: new Footer({
           children: [
             new Paragraph({
