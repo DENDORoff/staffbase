@@ -264,7 +264,7 @@ children.push(
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 0, line: 240 }, children: [new TextRun({ text: "«Высший колледж электроники и коммуникаций» управления образования", font: FONT, size: SZ.title3 })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 0, line: 240 }, children: [new TextRun({ text: "Павлодарской области, акимата Павлодарской области", font: FONT, size: SZ.title3 })] }),
   ...[1, 2, 3, 4, 5, 6, 7, 8].map(() => emptyLine()),
-  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 120, line: 240 }, children: [new TextRun({ text: "ПОЯСНИТЕЛЬНАЯ ЗАПИСКА", font: FONT, size: SZ.title1 })] }),
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 120, line: 240 }, children: [new TextRun({ text: "ПОЯСНИТЕЛЬНАЯ ЗАПИСКА", font: FONT, size: SZ.title1, bold: true })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 0, line: 240 }, children: [new TextRun({ text: "к курсовой работе", font: FONT, size: SZ.title3 })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 0, line: 240 }, children: [new TextRun({ text: "по ПМ 8 «Программирование модулей программного обеспечения»", font: FONT, size: SZ.title3 })] }),
   emptyLine(),
