@@ -256,16 +256,23 @@ const tocEntries = [];
 /* ---------- Титульный лист (отдельная первая страница, без номера) ---------- */
 
 children.push(
-  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 0, line: 240 }, children: [new TextRun({ text: "КГП на ПХВ «Высший колледж электроники и коммуникаций»", font: FONT, size: SZ.title3 })] }),
-  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 0, line: 240 }, children: [new TextRun({ text: "управления образования Павлодарской области", font: FONT, size: SZ.title3 })] }),
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 0, line: 240 }, children: [new TextRun({ text: "Павлодар облысының білім басқармасы, Павлодар облысы әкімдігінің", font: FONT, size: SZ.title3 })] }),
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 0, line: 240 }, children: [new TextRun({ text: "Шаруашылық жүргізу құқығындағы коммуналдық мемлекеттік кәсіпорыны", font: FONT, size: SZ.title3 })] }),
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 0, line: 240 }, children: [new TextRun({ text: "«Жоғары электроника және коммуникациялар колледжі»", font: FONT, size: SZ.title3 })] }),
+  emptyLine(),
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 0, line: 240 }, children: [new TextRun({ text: "Коммунальное государственное предприятие на праве хозяйственного ведения", font: FONT, size: SZ.title3 })] }),
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 0, line: 240 }, children: [new TextRun({ text: "«Высший колледж электроники и коммуникаций» управления образования", font: FONT, size: SZ.title3 })] }),
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 0, line: 240 }, children: [new TextRun({ text: "Павлодарской области, акимата Павлодарской области", font: FONT, size: SZ.title3 })] }),
   ...[1, 2, 3, 4, 5, 6, 7, 8].map(() => emptyLine()),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 120, line: 240 }, children: [new TextRun({ text: "ПОЯСНИТЕЛЬНАЯ ЗАПИСКА", font: FONT, size: SZ.title1 })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 0, line: 240 }, children: [new TextRun({ text: "к курсовой работе", font: FONT, size: SZ.title3 })] }),
-  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 600, line: 240 }, children: [new TextRun({ text: "по ПМ 8 «Программирование модулей программного обеспечения»", font: FONT, size: SZ.title3 })] }),
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 0, line: 240 }, children: [new TextRun({ text: "по ПМ 8 «Программирование модулей программного обеспечения»", font: FONT, size: SZ.title3 })] }),
+  emptyLine(),
+  emptyLine(),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 0, line: 240 }, children: [new TextRun({ text: "Тема: «Разработка системы учета сотрудников компании»", font: FONT, size: SZ.title2 })] }),
-  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 900, line: 240 }, children: [new TextRun({ text: "", font: FONT, size: SZ.body })] }),
+  ...[1, 2, 3, 4].map(() => emptyLine()),
   new Paragraph({ alignment: AlignmentType.LEFT, spacing: { after: 0, line: 240 }, indent: { left: convertMillimetersToTwip(95) }, children: [new TextRun({ text: "Выполнил: студент группы ПО-314", font: FONT, size: SZ.body })] }),
-  new Paragraph({ alignment: AlignmentType.LEFT, spacing: { after: 120, line: 240 }, indent: { left: convertMillimetersToTwip(95) }, children: [new TextRun({ text: "Колот Денис Дмитриевич", font: FONT, size: SZ.body })] }),
+  new Paragraph({ alignment: AlignmentType.LEFT, spacing: { after: 0, line: 240 }, indent: { left: convertMillimetersToTwip(95) }, children: [new TextRun({ text: "Колот Денис Дмитриевич", font: FONT, size: SZ.body })] }),
   new Paragraph({ alignment: AlignmentType.LEFT, spacing: { after: 0, line: 240 }, indent: { left: convertMillimetersToTwip(95) }, children: [new TextRun({ text: "Руководитель: Нуркенов Султан Болатович", font: FONT, size: SZ.body })] }),
 );
 
