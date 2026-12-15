@@ -48,7 +48,7 @@ function text(text, opts = {}) {
 
 function body(p, opts = {}) {
   return new Paragraph({
-    alignment: AlignmentType.JUSTIFY,
+    alignment: AlignmentType.BOTH,
     indent: opts.noIndent ? undefined : { firstLine: INDENT_BODY },
     spacing: { before: 0, after: opts.spaceAfter ?? 0, line: 240 },
     children: p,
@@ -64,7 +64,7 @@ function h1(t, pageBreak = true) {
   return new Paragraph({
     heading: HeadingLevel.HEADING_1,
     pageBreakBefore: pageBreak,
-    alignment: AlignmentType.JUSTIFY,
+    alignment: AlignmentType.BOTH,
     spacing: { before: 0, after: 0, line: 240 },
     children: [new TextRun({ text: t, font: FONT, size: SZ.h1 })],
   });
@@ -73,7 +73,7 @@ function h1(t, pageBreak = true) {
 function h2(t) {
   return new Paragraph({
     heading: HeadingLevel.HEADING_2,
-    alignment: AlignmentType.JUSTIFY,
+    alignment: AlignmentType.BOTH,
     indent: { firstLine: INDENT_SUB },
     spacing: { before: 0, after: 0, line: 240 },
     children: [new TextRun({ text: t, font: FONT, size: SZ.h2 })],
@@ -87,7 +87,7 @@ function h1n(num, t, pageBreak = true) {
     new Paragraph({
       heading: HeadingLevel.HEADING_1,
       pageBreakBefore: pageBreak,
-      alignment: AlignmentType.JUSTIFY,
+      alignment: AlignmentType.BOTH,
       spacing: { before: 0, after: 0, line: 240 },
       children: [new TextRun({ text: `${num} ${t}`, font: FONT, size: SZ.h1 })],
     }),
@@ -100,7 +100,7 @@ function h2n(num, t) {
   return [
     new Paragraph({
       heading: HeadingLevel.HEADING_2,
-      alignment: AlignmentType.JUSTIFY,
+      alignment: AlignmentType.BOTH,
       indent: { firstLine: INDENT_SUB },
       spacing: { before: 0, after: 0, line: 240 },
       keepNext: true,
@@ -123,7 +123,7 @@ function captionAbove(label, t) {
   return [
     emptyLine(),
     new Paragraph({
-      alignment: AlignmentType.JUSTIFY,
+      alignment: AlignmentType.BOTH,
       indent: { firstLine: INDENT_BODY },
       spacing: { before: 0, after: 0, line: 240 },
       keepNext: true,
@@ -134,7 +134,7 @@ function captionAbove(label, t) {
 
 function emptyLine() {
   return new Paragraph({
-    alignment: AlignmentType.JUSTIFY,
+    alignment: AlignmentType.BOTH,
     spacing: { before: 0, after: 0, line: 240 },
     children: [new TextRun({ text: "", font: FONT, size: SZ.body })],
   });
@@ -217,7 +217,7 @@ function renderListing(lines, captionText, label) {
   return [
     emptyLine(),
     new Paragraph({
-      alignment: AlignmentType.JUSTIFY,
+      alignment: AlignmentType.BOTH,
       indent: { firstLine: INDENT_BODY },
       spacing: { before: 0, after: 0, line: 240 },
       keepNext: true,
@@ -238,7 +238,7 @@ function bullets(items) {
   return items.map(
     (t) =>
       new Paragraph({
-        alignment: AlignmentType.JUSTIFY,
+        alignment: AlignmentType.BOTH,
         indent: { firstLine: INDENT_BODY },
         spacing: { line: 240, after: 0 },
         children: [text("– " + t)],
@@ -257,7 +257,8 @@ const tocEntries = [];
 
 children.push(
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 0, line: 240 }, children: [new TextRun({ text: "КГП на ПХВ «Высший колледж электроники и коммуникаций»", font: FONT, size: SZ.title3 })] }),
-  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 1200, line: 240 }, children: [new TextRun({ text: "управления образования Павлодарской области", font: FONT, size: SZ.title3 })] }),
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 0, line: 240 }, children: [new TextRun({ text: "управления образования Павлодарской области", font: FONT, size: SZ.title3 })] }),
+  ...[1, 2, 3, 4, 5, 6, 7, 8].map(() => emptyLine()),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 120, line: 240 }, children: [new TextRun({ text: "ПОЯСНИТЕЛЬНАЯ ЗАПИСКА", font: FONT, size: SZ.title1 })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 0, line: 240 }, children: [new TextRun({ text: "к курсовой работе", font: FONT, size: SZ.title3 })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 600, line: 240 }, children: [new TextRun({ text: "по ПМ 8 «Программирование модулей программного обеспечения»", font: FONT, size: SZ.title3 })] }),
@@ -1192,7 +1193,7 @@ const sources = [
 sources.forEach((s, i) => {
   children.push(
     new Paragraph({
-      alignment: AlignmentType.JUSTIFY,
+      alignment: AlignmentType.BOTH,
       indent: { hanging: convertMillimetersToTwip(8) },
       spacing: { line: 240, after: 0 },
       children: [text(`${i + 1}. ${s}`)],
@@ -1229,7 +1230,7 @@ function appendixTitle(letter, title) {
     }),
     emptyLine(),
     new Paragraph({
-      alignment: AlignmentType.JUSTIFY,
+      alignment: AlignmentType.BOTH,
       indent: { firstLine: INDENT_BODY },
       spacing: { before: 0, after: 0, line: 240 },
       keepNext: true,
@@ -1372,7 +1373,7 @@ children.splice(
   ...tocEntries.map(
     (e) =>
       new Paragraph({
-        alignment: AlignmentType.JUSTIFY,
+        alignment: AlignmentType.BOTH,
         indent: e.level === 2 ? { left: convertMillimetersToTwip(12.5) } : undefined,
         spacing: { line: 240, after: 0 },
         tabStops: [{ type: TabStopType.RIGHT, position: TOC_WIDTH, leader: LeaderType.DOT }],
